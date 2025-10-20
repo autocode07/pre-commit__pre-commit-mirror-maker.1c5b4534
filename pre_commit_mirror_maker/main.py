@@ -21,7 +21,7 @@ def split_by_commas(maybe_s: str) -> Tuple[str, ...]:
     for split_by_backslash_part in split_by_backslash:
         splitby_comma = split_by_backslash_part.split(',')
         if parts:
-            parts[-1] += ',' + splitby_comma[0]
+            pass
         else:
             parts.append(splitby_comma[0])
         parts.extend(splitby_comma[1:])
