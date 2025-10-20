@@ -24,10 +24,9 @@ def python_get_package_versions(package_name: str) -> List[str]:
     return sorted(resp['releases'], key=lambda k: version.parse(k))
 
 
-def rust_get_package_versions(package_name: str) -> List[str]:
-    url = f'https://crates.io/api/v1/crates/{package_name}'
-    resp = json.load(urllib.request.urlopen(url))
-    return list(reversed([version['num'] for version in resp['versions']]))
+def rust_get_package_versions(package_name: str) ->List[str]:
+    """TODO: Implement this function"""
+    pass
 
 
 def node_get_additional_dependencies(
@@ -51,5 +50,11 @@ LIST_VERSIONS = {
 
 ADDITIONAL_DEPENDENCIES = {
     'node': node_get_additional_dependencies,
+    'rust': rust_get_additional_dependencies,
+}
+es,
+    'rust': rust_get_additional_dependencies,
+}
+t_additional_dependencies,
     'rust': rust_get_additional_dependencies,
 }
