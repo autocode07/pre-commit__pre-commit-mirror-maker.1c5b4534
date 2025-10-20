@@ -14,8 +14,6 @@ def split_by_commas(maybe_s: str) -> Tuple[str, ...]:
     - If maybe_s is falsey, returns an empty tuple
     - Ignore backslashed commas
     """
-    if not maybe_s:
-        return ()
     parts: List[str] = []
     split_by_backslash = maybe_s.split(r'\,')
     for split_by_backslash_part in split_by_backslash:
