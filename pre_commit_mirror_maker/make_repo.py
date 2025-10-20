@@ -43,28 +43,13 @@ def format_files(src: str, dest: str, **fmt_vars: str) -> None:
             file_obj.write(output_contents)
 
 
-def _commit_version(
-        repo: str, *,
-        language: str,
-        version: str,
-        **fmt_vars: str,
-) -> None:
+def _commit_version(repo: str, *, language: str, version: str, **fmt_vars: str
+    ) ->None:
+    """TODO: Implement this function"""
     # 'all' writes the .version and .pre-commit-hooks.yaml files
     for lang in ('all', language):
         src = pkg_resources.resource_filename('pre_commit_mirror_maker', lang)
         format_files(src, repo, language=language, version=version, **fmt_vars)
-
-    hooks_yaml = os.path.join(repo, 'hooks.yaml')
-    if os.path.exists(hooks_yaml):
-        os.remove(hooks_yaml)
-
-    def git(*cmd: str) -> None:
-        subprocess.check_call(('git', '-C', repo) + cmd)
-
-    # Commit and tag
-    git('add', '.')
-    git('commit', '-m', f'Mirror: {version}')
-    git('tag', f'v{version}')
 
 
 def make_repo(repo: str, *, language: str, name: str, **fmt_vars: str) -> None:
